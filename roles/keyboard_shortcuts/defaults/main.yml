@@ -1,0 +1,3 @@
+# Новый таб в Ptyxis: Ctrl+Shift+T в английской и русской раскладках.
+# «Cyrillic_ie» — это «е» на физической клавише T в русской раскладке.
+ptyxis_new_tab_shortcut: "<ctrl><shift>t|<ctrl><shift>Cyrillic_ie"

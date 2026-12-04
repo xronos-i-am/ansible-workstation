@@ -21,3 +21,29 @@
       regexp: '$(\s+)<property name="&lt;Primary&gt;F2" type="string".+'
       replace: <property name="&lt;Primary&gt;F2" type="empty"/>
   ignore_errors: true
+
+- name: Read Ptyxis new tab shortcut
+  command:
+    argv:
+      - dbus-run-session
+      - gsettings
+      - get
+      - org.gnome.Ptyxis.Shortcuts
+      - new-tab
+  register: ptyxis_new_tab
+  changed_when: false
+  become: true
+  become_user: "{{ user }}"
+
+- name: Add Russian layout shortcut for new tab
+  command:
+    argv:
+      - dbus-run-session
+      - gsettings
+      - set
+      - org.gnome.Ptyxis.Shortcuts
+      - new-tab
+      - "{{ ptyxis_new_tab_shortcut }}"
+  become: true
+  become_user: "{{ user }}"
+  when: ptyxis_new_tab.stdout | trim | trim("'") != ptyxis_new_tab_shortcut
