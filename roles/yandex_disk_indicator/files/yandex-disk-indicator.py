@@ -51,8 +51,13 @@ def read_state():
     if "daemon not started" in out:
         return "action-unavailable-symbolic", "остановлен", "—"
 
-    head = out.splitlines()[0]
-    core = head.split(":", 1)[1].strip().lower() if ":" in head else ""
+    # С версии 0.1.6.1081 перед статусом печатается строка «Sync progress: …»,
+    # поэтому ищем строку по метке, а не берём первую.
+    core = ""
+    for line in out.splitlines():
+        if line.startswith("Synchronization core status:"):
+            core = line.split(":", 1)[1].strip().lower()
+            break
     icon, text = SYNC_STATES.get(core, (UNKNOWN_ICON, core or "неизвестно"))
     return icon, "запущен", text
 
