@@ -38,6 +38,7 @@
     - { role: telegram }
     - { role: keepassxc }
     - { role: keyboard_shortcuts }
+    - { role: gnome_dock }
     - { role: sublime_text }
     - { role: yandex_disk_indicator }
     # - { role: tor_browser }

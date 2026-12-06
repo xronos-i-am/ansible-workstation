@@ -1,0 +1,27 @@
+# Ubuntu Dock (dash-to-dock) показывает подключённые тома отдельными иконками дисков
+# под иконками приложений. На рабочей станции они не нужны.
+- name: Read dock mounts setting
+  command:
+    argv:
+      - dbus-run-session
+      - gsettings
+      - get
+      - org.gnome.shell.extensions.dash-to-dock
+      - show-mounts
+  register: dock_show_mounts
+  changed_when: false
+  become: true
+  become_user: "{{ user }}"
+
+- name: Hide mounted volumes in dock
+  command:
+    argv:
+      - dbus-run-session
+      - gsettings
+      - set
+      - org.gnome.shell.extensions.dash-to-dock
+      - show-mounts
+      - "false"
+  become: true
+  become_user: "{{ user }}"
+  when: dock_show_mounts.stdout | trim != 'false'
