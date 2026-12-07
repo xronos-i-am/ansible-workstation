@@ -1,6 +1,9 @@
 - name: deps
   apt:
-    name: ["python3-gi", "gir1.2-ayatanaappindicator3-0.1"]
+    name:
+      - python3-gi
+      - gir1.2-ayatanaappindicator3-0.1
+      - gir1.2-notify-0.7
     state: present
 
 # На GNOME под Wayland трея нет: иконку рисует расширение ubuntu-appindicators
@@ -9,6 +12,14 @@
   copy:
     src: yandex-disk-indicator.py
     dest: /usr/local/bin/yandex-disk-indicator
+    mode: '0755'
+
+# Индикатор зовёт эту команду для списка ошибок и пункта «Исправить»;
+# вручную её тоже можно запускать из терминала.
+- name: errors command
+  copy:
+    src: yandex-disk-errors.py
+    dest: /usr/local/bin/yandex-disk-errors
     mode: '0755'
 
 - name: autostart dir
